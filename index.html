@@ -388,6 +388,11 @@ h1 em{font-style:italic;font-weight:500}
 }
 .record{
   width:58px;height:58px;border-radius:50%;
+  border:0;
+  padding:0;
+  cursor:pointer;
+  appearance:none;
+  -webkit-appearance:none;
   display:grid;place-items:center;
   color:#1b1012;
   font-family:var(--display);
@@ -398,7 +403,9 @@ h1 em{font-style:italic;font-weight:500}
     repeating-radial-gradient(circle,rgba(255,255,255,.13) 0 1px,transparent 1px 4px),
     radial-gradient(circle at 35% 30%,#2e2b2b,#090609 74%);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 9px 18px rgba(0,0,0,.38);
+  transition:transform .16s ease,box-shadow .16s ease;
 }
+.record:active,.record.tap-hit{transform:scale(.94)}
 .song-card.open .record{animation:spin 4.5s linear infinite;box-shadow:0 0 18px rgba(79,215,197,.22),0 9px 20px rgba(0,0,0,.4)}
 .song-main{min-width:0}
 .song-title{
@@ -493,6 +500,15 @@ h1 em{font-style:italic;font-weight:500}
   backdrop-filter:blur(18px) saturate(140%);
   -webkit-backdrop-filter:blur(18px) saturate(140%);
   box-shadow:0 18px 42px rgba(0,0,0,.44);
+  transition:width .22s ease,padding .22s ease,gap .22s ease,bottom .22s ease,background .22s ease,box-shadow .22s ease;
+}
+.bottom-nav.compact{
+  bottom:calc(8px + env(safe-area-inset-bottom));
+  width:min(390px,calc(100% - 72px));
+  gap:4px;
+  padding:5px;
+  background:rgba(20,12,16,.74);
+  box-shadow:0 12px 30px rgba(0,0,0,.36);
 }
 .bottom-nav button{
   min-height:46px;
@@ -500,11 +516,37 @@ h1 em{font-style:italic;font-weight:500}
   border:1px solid transparent;
   color:var(--muted);
   background:transparent;
-  font-size:.76rem;
-  font-weight:800;
-  letter-spacing:.06em;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:min-height .22s ease,color .18s ease,background .18s ease,transform .18s ease;
 }
 .bottom-nav button.active{color:#1d1116;background:linear-gradient(135deg,var(--teal),var(--gold-2))}
+.bottom-nav button:active{transform:scale(.96)}
+.bottom-nav.compact button{min-height:40px}
+.nav-icon{
+  width:24px;
+  height:24px;
+  display:block;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transition:width .22s ease,height .22s ease;
+}
+.bottom-nav.compact .nav-icon{width:21px;height:21px}
+.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
 .toast{
   position:fixed;left:50%;bottom:92px;z-index:50;
   transform:translate(-50%,18px);
@@ -573,9 +615,43 @@ h1 em{font-style:italic;font-weight:500}
   .brand-row{grid-template-columns:1fr}
   .top-actions{justify-self:start}
   .dashboard{margin-top:10px}
-  .command{padding:14px;min-height:auto}
-  .meter-row{grid-template-columns:repeat(2,1fr)}
-  .search-grid{grid-template-columns:1fr}
+  .command{padding:12px;min-height:auto;gap:10px}
+  .meter-row{
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+    padding-bottom:2px;
+    scrollbar-width:none;
+  }
+  .meter-row::-webkit-scrollbar{display:none}
+  .meter{
+    flex:0 0 auto;
+    min-height:0;
+    display:inline-flex;
+    align-items:baseline;
+    gap:5px;
+    border-radius:999px;
+    padding:6px 9px;
+    background:rgba(20,12,16,.38);
+    box-shadow:none;
+  }
+  .meter strong{font-size:.92rem}
+  .meter span{margin-top:0;font-size:.55rem;letter-spacing:.08em;white-space:nowrap}
+  .search-grid{grid-template-columns:minmax(0,1fr) 54px;gap:8px}
+  #clear{
+    width:54px;
+    min-height:54px;
+    padding:0;
+    display:grid;
+    place-items:center;
+    font-size:0;
+  }
+  #clear::before{
+    content:"×";
+    font-size:1.55rem;
+    line-height:1;
+    font-weight:700;
+  }
   .stage-card{min-height:270px}
   .orb{width:68px;height:68px}
   .filter-scroll{grid-template-columns:1fr}
@@ -588,7 +664,6 @@ h1 em{font-style:italic;font-weight:500}
   .player-strip{grid-template-columns:auto 1fr}
   .now-key{grid-column:1 / -1;justify-self:start}
   .bottom-nav{grid-template-columns:repeat(4,1fr)}
-  .bottom-nav button{font-size:.72rem;letter-spacing:.03em}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
@@ -701,10 +776,22 @@ h1 em{font-style:italic;font-weight:500}
 
 <div class="filter-backdrop" id="filterBackdrop" aria-hidden="true"></div>
 <nav class="bottom-nav" aria-label="Navegacion rapida">
-  <button type="button" data-jump="top" class="active">Inicio</button>
-  <button type="button" data-jump="search">Buscar</button>
-  <button type="button" data-jump="filters" aria-controls="filtersPanel" aria-expanded="false">Filtros</button>
-  <button type="button" data-jump="songs">Canciones</button>
+  <button type="button" data-jump="top" class="active" aria-label="Inicio" title="Inicio">
+    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path><path d="M9 20v-6h6v6"></path></svg>
+    <span class="sr-only">Inicio</span>
+  </button>
+  <button type="button" data-jump="search" aria-label="Buscar" title="Buscar">
+    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+    <span class="sr-only">Buscar</span>
+  </button>
+  <button type="button" data-jump="filters" aria-label="Filtros" title="Filtros" aria-controls="filtersPanel" aria-expanded="false">
+    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 17h16"></path><circle cx="9" cy="7" r="2"></circle><circle cx="15" cy="17" r="2"></circle></svg>
+    <span class="sr-only">Filtros</span>
+  </button>
+  <button type="button" data-jump="songs" aria-label="Canciones" title="Canciones">
+    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>
+    <span class="sr-only">Canciones</span>
+  </button>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -929,13 +1016,29 @@ h1 em{font-style:italic;font-weight:500}
     if (s.manantial) tags.push(`<span class="tag">Manantial</span>`);
     return tags.join('');
   }
+
+  function shareText(s){
+    const bpm = parseBpm(s.bpm);
+    const title = (s.titulo || 'Cancion sin titulo').toLocaleUpperCase('es');
+    const details = [
+      `🎵 ${title}`,
+      s.ritmo ? `🎚 Ritmo: ${s.ritmo}` : null,
+      s.idioma ? `🌐 Idioma: ${s.idioma}` : null,
+      s.tonoM ? `♀ Tono mujer: ${s.tonoM}` : null,
+      s.tonoH ? `♂ Tono hombre: ${s.tonoH}` : null,
+      bpm ? `🥁 BPM: ${bpm}` : '🥁 BPM: pendiente',
+      s.manantial ? '📖 Fuente: Manantial' : null
+    ].filter(Boolean);
+    return `${details.join('\n')}\n\n${s.letra || 'Sin letra registrada.'}`;
+  }
+
   function buildCard(s){
     const card = document.createElement('article');
     card.className = 'song-card';
     card.dataset.id = s._i;
     const first = (s.titulo || '?').trim().charAt(0).toUpperCase() || '?';
     card.innerHTML = `
-      <div class="record" aria-hidden="true">${escapeHtml(first)}</div>
+      <button class="record" type="button" aria-label="Tap tempo para ${escapeHtml(s.titulo || 'esta cancion')}" title="Tap tempo">${escapeHtml(first)}</button>
       <div class="song-main">
         <button class="song-title" type="button" aria-expanded="false">${escapeHtml(s.titulo || '(Sin titulo)')}</button>
         <div class="tags">${tagHtml(s)}</div>
@@ -957,10 +1060,12 @@ h1 em{font-style:italic;font-weight:500}
       </div>`;
     const title = card.querySelector('.song-title');
     const openBtn = card.querySelector('.open-note');
+    const record = card.querySelector('.record');
     const fav = card.querySelector('.fav');
     const toggle = () => toggleCard(card, s);
     title.addEventListener('click', toggle);
     openBtn.addEventListener('click', toggle);
+    record.addEventListener('click', () => tapTempo(s, record));
     fav.addEventListener('click', e => {
       e.stopPropagation();
       const id = String(s._i);
@@ -989,8 +1094,8 @@ h1 em{font-style:italic;font-weight:500}
     });
     card.querySelector('[data-action="copy"]').addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(`${s.titulo}\n\n${s.letra || ''}`);
-        toast('Letra copiada');
+        await navigator.clipboard.writeText(shareText(s));
+        toast('Letra y datos copiados');
       } catch {
         toast('No se pudo copiar');
       }
@@ -1076,6 +1181,8 @@ h1 em{font-style:italic;font-weight:500}
   let audioCtx = null;
   let guideTimer = null;
   let guideStep = 0;
+  let tapTempoSong = null;
+  let tapTempoTimes = [];
   const NOTE = {C:261.63,'C#':277.18,Db:277.18,D:293.66,'D#':311.13,Eb:311.13,E:329.63,F:349.23,'F#':369.99,Gb:369.99,G:392,'G#':415.30,Ab:415.30,A:440,'A#':466.16,Bb:466.16,B:493.88};
   function cleanKey(k){
     const hit = String(k || 'C').trim().match(/[A-G](#|b)?/i);
@@ -1083,22 +1190,66 @@ h1 em{font-style:italic;font-weight:500}
     const root = hit[0].charAt(0).toUpperCase() + hit[0].slice(1);
     return NOTE[root] ? root : 'C';
   }
-  function ensureAudio(){
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+  function tapTempo(s, recordEl){
+    if (!state.current || state.current._i !== s._i) setCurrentSong(s);
+    const now = performance.now();
+    if (tapTempoSong !== s._i || !tapTempoTimes.length || now - tapTempoTimes[tapTempoTimes.length - 1] > 2200){
+      tapTempoSong = s._i;
+      tapTempoTimes = [now];
+      toast('Sigue tocando el disco');
+    } else {
+      tapTempoTimes.push(now);
+      tapTempoTimes = tapTempoTimes.slice(-6);
+      const intervals = tapTempoTimes.slice(1).map((t,i) => t - tapTempoTimes[i]).filter(ms => ms >= 270 && ms <= 1500);
+      if (intervals.length){
+        const avg = intervals.reduce((a,b) => a + b, 0) / intervals.length;
+        const bpm = Math.max(40, Math.min(220, Math.round(60000 / avg)));
+        setTempoValue(bpm);
+        els.bpmNote.textContent = `Tap tempo: ${bpm} BPM`;
+        els.bpmNote.classList.remove('pending');
+        els.tempoHint.textContent = 'BPM ajustado por toque en el disco.';
+        if (guideTimer) applyTempoChange();
+        toast(`Tap tempo: ${bpm} BPM`);
+      }
+    }
+    recordEl.classList.remove('tap-hit');
+    void recordEl.offsetWidth;
+    recordEl.classList.add('tap-hit');
+    setTimeout(() => recordEl.classList.remove('tap-hit'), 160);
+    if (audioEnabled) metronomeClick(false);
+  }
+
+  async function ensureAudio(){
+    const AudioApi = window.AudioContext || window.webkitAudioContext;
+    if (!AudioApi){
+      toast('Audio no disponible en este navegador');
+      return null;
+    }
+    if (!audioCtx) audioCtx = new AudioApi();
+    if (audioCtx.state === 'suspended'){
+      try {
+        await audioCtx.resume();
+      } catch {
+        toast('Toca Play otra vez para activar el audio');
+        return null;
+      }
+    }
     return audioCtx;
   }
-  function setAudio(on){
+  async function setAudio(on, unlock=true){
     audioEnabled = on;
     localStorage.setItem(audioKey, on ? '1' : '0');
     els.audioToggle.dataset.on = on ? '1' : '0';
     els.audioToggle.setAttribute('aria-label', on ? 'Silenciar sonido' : 'Activar sonido');
-    if (on) ensureAudio();
-    else stopGuide();
+    if (on && unlock) return await ensureAudio();
+    stopGuide();
+    return null;
   }
-  function pluck(freq, at, dur=.9, type='triangle', gain=.11){
+  async function pluck(freq, at, dur=.9, type='triangle', gain=.11){
     if (!audioEnabled) return;
-    const ctx = ensureAudio();
+    const ctx = await ensureAudio();
+    if (!ctx) return;
     const osc = ctx.createOscillator();
     const amp = ctx.createGain();
     const filter = ctx.createBiquadFilter();
@@ -1114,9 +1265,10 @@ h1 em{font-style:italic;font-weight:500}
     osc.start(at);
     osc.stop(at + dur + .03);
   }
-  function playTap(key, kind){
+  async function playTap(key, kind){
     if (!audioEnabled) return;
-    const ctx = ensureAudio();
+    const ctx = await ensureAudio();
+    if (!ctx) return;
     const base = NOTE[cleanKey(key)] || NOTE.C;
     if (kind === 'key'){
       pluck(base, ctx.currentTime, .42, 'sine', .1);
@@ -1128,11 +1280,15 @@ h1 em{font-style:italic;font-weight:500}
       pluck(base * 1.25, ctx.currentTime + .035, .66, 'sine', .05);
     }
   }
-  function startGuide(force){
+  async function startGuide(force){
+    let ctx = audioCtx;
     if (!audioEnabled){
-      setAudio(true);
+      ctx = await setAudio(true);
       toast('Sonido activado');
+    } else {
+      ctx = await ensureAudio();
     }
+    if (!ctx) return stopGuide();
     if (!state.current){
       setCurrentSong(SONGS[0]);
     }
@@ -1151,9 +1307,10 @@ h1 em{font-style:italic;font-weight:500}
     els.play.classList.remove('playing');
     els.play.setAttribute('aria-label','Iniciar metronomo');
   }
-  function metronomeClick(accent){
+  async function metronomeClick(accent){
     if (!audioEnabled) return;
-    const ctx = ensureAudio();
+    const ctx = await ensureAudio();
+    if (!ctx) return;
     const t = ctx.currentTime + .012;
     const osc = ctx.createOscillator();
     const amp = ctx.createGain();
@@ -1169,11 +1326,11 @@ h1 em{font-style:italic;font-weight:500}
     osc.start(t);
     osc.stop(t + .1);
   }
-  function scheduleGuide(){
+  async function scheduleGuide(){
     if (!audioEnabled || !state.current) return stopGuide();
     const bpm = Number(els.tempo.value) || defaultBpmFor(state.current);
     const beat = 60 / bpm;
-    metronomeClick(guideStep % 4 === 0);
+    await metronomeClick(guideStep % 4 === 0);
     guideStep++;
     guideTimer = setTimeout(scheduleGuide, beat * 1000);
   }
@@ -1215,7 +1372,7 @@ h1 em{font-style:italic;font-weight:500}
 
   createFilters();
   initList();
-  setAudio(audioEnabled);
+  setAudio(audioEnabled, false);
   render();
   initCanvas();
 
@@ -1274,10 +1431,22 @@ h1 em{font-style:italic;font-weight:500}
       setTimeout(() => toggleCard(card,s), 260);
     }
   });
-  document.querySelector('.bottom-nav').addEventListener('click', e => {
+  const bottomNav = document.querySelector('.bottom-nav');
+  let navTicking = false;
+  function updateBottomNav(){
+    bottomNav.classList.toggle('compact', window.scrollY > 90);
+    navTicking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (navTicking) return;
+    navTicking = true;
+    requestAnimationFrame(updateBottomNav);
+  }, {passive:true});
+  updateBottomNav();
+  bottomNav.addEventListener('click', e => {
     const btn = e.target.closest('button[data-jump]');
     if (!btn) return;
-    document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active'));
+    bottomNav.querySelectorAll('button').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     const jump = btn.dataset.jump;
     if (jump === 'top') scrollTo({top:0,behavior:'smooth'});
