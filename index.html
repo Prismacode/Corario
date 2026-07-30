@@ -580,6 +580,118 @@ h1 em{font-style:italic;font-weight:500}
   transition:opacity .2s,transform .2s;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.aportes-scrim{
+  position:fixed;inset:0;z-index:70;
+  background:rgba(6,3,5,.66);
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;
+  transition:opacity .24s ease;
+}
+.aportes-scrim.show{opacity:1;pointer-events:auto}
+.aportes-modal{
+  position:fixed;z-index:75;
+  left:50%;top:50%;
+  transform:translate(-50%,-46%) scale(.98);
+  width:min(680px,calc(100vw - 32px));
+  max-height:min(86vh,860px);
+  overflow:auto;
+  padding:20px;
+  border-radius:16px;
+  border:1px solid var(--line);
+  background:linear-gradient(150deg,rgba(38,20,20,.99),rgba(17,10,13,.99));
+  box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;
+  transition:opacity .22s ease,transform .22s ease;
+}
+.aportes-modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.aportes-head{
+  position:sticky;top:-20px;z-index:2;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+  margin:-20px -20px 14px;padding:20px;
+  background:linear-gradient(180deg,rgba(24,13,16,.99),rgba(24,13,16,.86));
+}
+.aportes-head h2{font-family:var(--display);font-size:1.55rem;line-height:1.05;color:var(--gold-2)}
+.aportes-head p{margin-top:4px;color:var(--muted);font-size:.85rem;line-height:1.4}
+.aportes-close{
+  flex:0 0 auto;
+  display:inline-grid;place-items:center;
+  width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.06);
+  color:var(--paper);font-size:1.35rem;line-height:1;
+}
+.aportes-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.aportes-tabs button{
+  min-height:44px;padding:0 10px;
+  border-radius:10px;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);
+  color:var(--paper);font:inherit;font-weight:600;font-size:.9rem;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.aportes-tabs button[aria-selected="true"]{
+  background:linear-gradient(135deg,var(--teal),var(--gold-2));
+  color:#1d1116;border-color:transparent;
+}
+.aportes-form{display:grid;gap:12px}
+.aportes-form[hidden]{display:none}
+.aportes-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.aportes-field{display:grid;gap:5px;min-width:0;align-content:start}
+.aportes-field label{
+  font-size:.72rem;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--faint);
+}
+.aportes-field input,.aportes-field select,.aportes-field textarea{
+  width:100%;min-height:44px;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:rgba(0,0,0,.3);
+  color:var(--paper);
+  font:inherit;
+  font-size:1rem; /* 16px: evita que iOS haga zoom al enfocar el campo */
+}
+.aportes-field textarea{min-height:130px;resize:vertical;line-height:1.5}
+.aportes-field select{appearance:none;-webkit-appearance:none}
+.aportes-field input:focus,.aportes-field select:focus,.aportes-field textarea:focus{
+  outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(79,215,197,.16);
+}
+.aportes-check{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--paper);font-size:.92rem}
+.aportes-check input{width:22px;height:22px;min-height:0;accent-color:var(--teal)}
+.aportes-hint{color:var(--faint);font-size:.76rem;line-height:1.45}
+.aportes-trap{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}
+.aportes-actions{
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+  margin-top:4px;padding-top:14px;border-top:1px solid var(--line);
+}
+.aportes-send{
+  flex:1 1 200px;min-height:48px;
+  border-radius:12px;border:0;
+  background:linear-gradient(135deg,var(--teal),var(--gold-2));
+  color:#1d1116;font:inherit;font-weight:700;font-size:1rem;
+}
+.aportes-send[disabled]{opacity:.55}
+.aportes-msg{
+  display:none;
+  border-radius:10px;padding:10px 12px;
+  font-size:.88rem;line-height:1.45;
+}
+.aportes-msg.show{display:block}
+.aportes-msg.bad{border:1px solid rgba(255,122,144,.42);background:rgba(255,122,144,.12);color:#ffd3da}
+.aportes-msg.good{border:1px solid rgba(79,215,197,.42);background:rgba(79,215,197,.12);color:#c8fff5}
+@media (max-width:920px){
+  .aportes-modal{
+    left:12px;right:12px;
+    top:auto;bottom:calc(78px + env(safe-area-inset-bottom));
+    width:auto;
+    max-height:min(80vh,720px);
+    padding:16px;
+    transform:translateY(calc(100% + 120px));
+  }
+  .aportes-modal.open{transform:translateY(0)}
+  .aportes-head{top:-16px;margin:-16px -16px 12px;padding:16px}
+  .aportes-row{grid-template-columns:1fr}
+}
 .filter-backdrop{display:none}
 @media (max-width:920px){
   .dashboard,.content-grid{grid-template-columns:1fr}
@@ -713,6 +825,7 @@ h1 em{font-style:italic;font-weight:500}
       <div class="top-actions">
         <button class="icon-btn" id="audioToggle" data-on="0" aria-label="Activar sonido" title="Sonido"><span class="speaker" aria-hidden="true"></span></button>
         <button class="icon-btn" id="surprise" aria-label="Abrir una cancion sorpresa" title="Sorpresa"><span class="spark" aria-hidden="true"></span></button>
+        <button class="icon-btn" id="openAportes" type="button" aria-label="Enviar un aporte" aria-controls="aportesPanel" aria-expanded="false" title="Aportes"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l9-2v10"></path><circle cx="6" cy="17" r="3"></circle><path d="M18 15v6"></path><path d="M15 18h6"></path></svg></button>
         <button class="icon-btn" id="openFilters" type="button" aria-label="Abrir filtros" aria-controls="filtersPanel" aria-expanded="false" title="Filtros"><span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span></button>
       </div>
     </div>
@@ -797,6 +910,151 @@ h1 em{font-style:italic;font-weight:500}
   </section>
 </main>
 
+<div class="aportes-scrim" id="aportesScrim" aria-hidden="true"></div>
+<section class="aportes-modal" id="aportesPanel" role="dialog" aria-modal="true" aria-labelledby="aportesTitulo" aria-hidden="true">
+  <div class="aportes-head">
+    <div>
+      <h2 id="aportesTitulo">Aportes</h2>
+      <p>Anade una cancion nueva o cuentanos que mejorar. Llega directo al equipo.</p>
+    </div>
+    <button class="aportes-close" id="closeAportes" type="button" aria-label="Cerrar aportes">&times;</button>
+  </div>
+
+  <div class="aportes-tabs" role="tablist" aria-label="Tipo de aporte">
+    <button type="button" role="tab" id="tabCancion" data-aporte-tab="cancion" aria-selected="true" aria-controls="formCancion">Anadir cancion</button>
+    <button type="button" role="tab" id="tabSugerencia" data-aporte-tab="sugerencia" aria-selected="false" aria-controls="formSugerencia">Sugerencia</button>
+  </div>
+
+  <div class="aportes-msg" id="aportesMsg" role="alert"></div>
+
+  <form class="aportes-form" id="formCancion" role="tabpanel" aria-labelledby="tabCancion" novalidate>
+    <div class="aportes-field">
+      <label for="acTitulo">Titulo de la cancion *</label>
+      <input id="acTitulo" name="titulo" type="text" autocomplete="off" required>
+    </div>
+    <div class="aportes-row">
+      <div class="aportes-field">
+        <label for="acTonoH">Tono (hombre)</label>
+        <input id="acTonoH" name="tono_hombre" type="text" list="tonosLista" autocomplete="off" placeholder="Ej: G">
+      </div>
+      <div class="aportes-field">
+        <label for="acTonoM">Tono (mujer)</label>
+        <input id="acTonoM" name="tono_mujer" type="text" list="tonosLista" autocomplete="off" placeholder="Ej: E">
+      </div>
+    </div>
+    <datalist id="tonosLista">
+      <option value="A"></option><option value="Am"></option><option value="B"></option>
+      <option value="Bbm"></option><option value="Bm"></option><option value="C"></option>
+      <option value="Cm"></option><option value="D"></option><option value="Db"></option>
+      <option value="Dm"></option><option value="E"></option><option value="Eb"></option>
+      <option value="Ebm"></option><option value="Em"></option><option value="F"></option>
+      <option value="Fm"></option><option value="G"></option><option value="Gm"></option>
+    </datalist>
+    <div class="aportes-row">
+      <div class="aportes-field">
+        <label for="acRitmo">Ritmo</label>
+        <select id="acRitmo" name="ritmo">
+          <option value="">Sin definir</option>
+          <option value="Lenta">Lenta</option>
+          <option value="Rapida">Rapida</option>
+        </select>
+      </div>
+      <div class="aportes-field">
+        <label for="acIdioma">Idioma</label>
+        <select id="acIdioma" name="idioma">
+          <option value="">Sin definir</option>
+          <option value="Espa&#241;ol">Espa&#241;ol</option>
+          <option value="Papiamento">Papiamento</option>
+          <option value="Ingles">Ingl&#233;s</option>
+          <option value="Holandes">Holand&#233;s</option>
+        </select>
+      </div>
+    </div>
+    <div class="aportes-row">
+      <div class="aportes-field">
+        <label for="acBpm">BPM</label>
+        <input id="acBpm" name="bpm" type="number" inputmode="numeric" min="40" max="220" step="1" placeholder="Ej: 78">
+        <span class="aportes-hint">Pulsos por minuto. Si no lo sabes, dejalo vacio.</span>
+      </div>
+      <div class="aportes-field">
+        <label for="acAutor">Autor o version de referencia</label>
+        <input id="acAutor" name="autor" type="text" autocomplete="off" placeholder="Ej: Marcos Witt">
+      </div>
+    </div>
+    <div class="aportes-field">
+      <label for="acLink">Enlace de la cancion original</label>
+      <input id="acLink" name="link" type="url" inputmode="url" autocomplete="off" placeholder="YouTube, Spotify, grabacion...">
+    </div>
+    <label class="aportes-check"><input id="acManantial" name="manantial" type="checkbox"> Esta en el Manantial de Inspiracion</label>
+    <div class="aportes-field">
+      <label for="acLetra">Letra completa *</label>
+      <textarea id="acLetra" name="letra" required placeholder="ESTROFA I&#10;...&#10;&#10;CORO&#10;..."></textarea>
+      <span class="aportes-hint">Pega la letra tal cual. Los saltos de linea se conservan.</span>
+    </div>
+    <div class="aportes-field">
+      <label for="acNotas">Notas para el equipo</label>
+      <textarea id="acNotas" name="notas" placeholder="Acordes especiales, puente, dificultad, si ya se canta en la iglesia..."></textarea>
+    </div>
+  </form>
+
+  <form class="aportes-form" id="formSugerencia" role="tabpanel" aria-labelledby="tabSugerencia" novalidate hidden>
+    <div class="aportes-row">
+      <div class="aportes-field">
+        <label for="asArea">Area de la aplicacion</label>
+        <select id="asArea" name="area">
+          <option value="">Sin definir</option>
+          <option value="Busqueda de canciones">Busqueda de canciones</option>
+          <option value="Visualizacion de letras">Visualizacion de letras</option>
+          <option value="Tonos, BPM o metronomo">Tonos, BPM o metronomo</option>
+          <option value="Uso en celular">Uso en celular</option>
+          <option value="Uso en computadora">Uso en computadora</option>
+          <option value="Canciones faltantes o repetidas">Canciones faltantes o repetidas</option>
+          <option value="Error tecnico">Error tecnico</option>
+          <option value="Otra">Otra</option>
+        </select>
+      </div>
+      <div class="aportes-field">
+        <label for="asPrioridad">Prioridad</label>
+        <select id="asPrioridad" name="prioridad">
+          <option value="">Sin definir</option>
+          <option value="Alta">Alta - afecta el uso</option>
+          <option value="Media">Media - mejora importante</option>
+          <option value="Baja">Baja - detalle</option>
+        </select>
+      </div>
+    </div>
+    <div class="aportes-field">
+      <label for="asHallazgo">Que encontraste? *</label>
+      <textarea id="asHallazgo" name="hallazgo" required placeholder="Se lo mas especifico posible: cancion, pantalla, boton, telefono usado, paso exacto."></textarea>
+    </div>
+    <div class="aportes-field">
+      <label for="asRecomendacion">Que cambio recomiendas?</label>
+      <textarea id="asRecomendacion" name="recomendacion"></textarea>
+    </div>
+    <div class="aportes-field">
+      <label for="asEvidencia">Contexto adicional</label>
+      <textarea id="asEvidencia" name="evidencia" placeholder="Enlace, ejemplo, nombre de la cancion afectada..."></textarea>
+    </div>
+  </form>
+
+  <div class="aportes-row" style="margin-top:14px">
+    <div class="aportes-field">
+      <label for="apNombre">Tu nombre</label>
+      <input id="apNombre" type="text" autocomplete="name" placeholder="Opcional">
+    </div>
+    <div class="aportes-field">
+      <label for="apClave">Clave del equipo *</label>
+      <input id="apClave" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="La que compartio el lider">
+    </div>
+  </div>
+  <span class="aportes-hint">Guardamos tu nombre y la clave en este telefono para que solo los escribas una vez.</span>
+  <div class="aportes-trap" aria-hidden="true"><label for="apWebsite">No llenar</label><input id="apWebsite" type="text" tabindex="-1" autocomplete="off"></div>
+
+  <div class="aportes-actions">
+    <button class="aportes-send" id="aportesSend" type="button">Enviar aporte</button>
+    <button class="text-btn" id="aportesCopy" type="button" style="border-radius:12px;padding:0 16px">Copiar</button>
+  </div>
+</section>
 <div class="filter-backdrop" id="filterBackdrop" aria-hidden="true"></div>
 <nav class="bottom-nav" aria-label="Navegacion rapida">
   <button type="button" data-jump="top" class="active" aria-label="Inicio" title="Inicio">
@@ -1550,7 +1808,9 @@ h1 em{font-style:italic;font-weight:500}
   els.closeFilters.addEventListener('click', () => setFiltersOpen(false));
   els.filterBackdrop.addEventListener('click', () => setFiltersOpen(false));
   window.addEventListener('keydown', e => {
-    if (e.key === 'Escape') setFiltersOpen(false);
+    if (e.key !== 'Escape') return;
+    setFiltersOpen(false);
+    setAportesOpen(false);
   });
   window.addEventListener('resize', () => {
     if (!filtersAsDrawer()) setFiltersOpen(false);
@@ -1593,6 +1853,202 @@ h1 em{font-style:italic;font-weight:500}
       setTimeout(() => toggleCard(card,s), 260);
     }
   });
+  // ---------------------------------------------------------------------------
+  //  Aportes: canciones nuevas y sugerencias -> Apps Script -> Google Sheets
+  //  El Corario es estatico, asi que el POST viaja como text/plain: es una
+  //  peticion "simple" y por eso el navegador no dispara el preflight CORS
+  //  que Apps Script no sabe responder.
+  // ---------------------------------------------------------------------------
+  const APORTES_URL = "https://script.google.com/macros/s/AKfycbxfLVfP9UpWnwSr6Ny5gK8z6jil5DCekJ-vhZosjj9TWjtYI9lo65ivgb7s6jxcAdu0/exec";
+  const aportesKey = 'corario_v4_aportes';
+  const A = {
+    panel:document.getElementById('aportesPanel'),
+    scrim:document.getElementById('aportesScrim'),
+    open:document.getElementById('openAportes'),
+    close:document.getElementById('closeAportes'),
+    tabs:[...document.querySelectorAll('[data-aporte-tab]')],
+    forms:{
+      cancion:document.getElementById('formCancion'),
+      sugerencia:document.getElementById('formSugerencia')
+    },
+    msg:document.getElementById('aportesMsg'),
+    send:document.getElementById('aportesSend'),
+    copy:document.getElementById('aportesCopy'),
+    nombre:document.getElementById('apNombre'),
+    clave:document.getElementById('apClave'),
+    trap:document.getElementById('apWebsite')
+  };
+  let aporteTipo = 'cancion';
+  let enviandoAporte = false;
+
+  function camposDe(tipo){
+    return [...A.forms[tipo].querySelectorAll('input,select,textarea')];
+  }
+  function leerPrefs(){
+    try { return JSON.parse(localStorage.getItem(aportesKey) || '{}'); } catch { return {}; }
+  }
+  function guardarPrefs(extra){
+    try { localStorage.setItem(aportesKey, JSON.stringify(Object.assign(leerPrefs(), extra))); } catch {}
+  }
+  // El borrador evita perder una letra larga si se cierra el panel sin querer.
+  function guardarBorrador(){
+    const draft = {};
+    ['cancion','sugerencia'].forEach(t => camposDe(t).forEach(el => {
+      draft[el.id] = el.type === 'checkbox' ? el.checked : el.value;
+    }));
+    guardarPrefs({draft, nombre:A.nombre.value.trim(), clave:A.clave.value.trim()});
+  }
+  function restaurarBorrador(){
+    const prefs = leerPrefs();
+    if (prefs.nombre) A.nombre.value = prefs.nombre;
+    if (prefs.clave) A.clave.value = prefs.clave;
+    const draft = prefs.draft || {};
+    Object.keys(draft).forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.type === 'checkbox') el.checked = !!draft[id];
+      else el.value = draft[id];
+    });
+  }
+  function limpiarFormulario(tipo){
+    camposDe(tipo).forEach(el => {
+      if (el.type === 'checkbox') el.checked = false;
+      else el.value = '';
+    });
+    guardarBorrador();
+  }
+  function aportesMensaje(texto, clase){
+    A.msg.textContent = texto || '';
+    A.msg.className = 'aportes-msg' + (texto ? ' show ' + clase : '');
+  }
+  function setAporteTipo(tipo){
+    aporteTipo = tipo;
+    A.tabs.forEach(btn => btn.setAttribute('aria-selected', btn.dataset.aporteTab === tipo ? 'true' : 'false'));
+    A.forms.cancion.hidden = tipo !== 'cancion';
+    A.forms.sugerencia.hidden = tipo !== 'sugerencia';
+    aportesMensaje('');
+  }
+  function setAportesOpen(open){
+    A.panel.classList.toggle('open', open);
+    A.scrim.classList.toggle('show', open);
+    A.panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+    A.open.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!open) return;
+    setFiltersOpen(false);
+    A.panel.scrollTop = 0;
+    aportesMensaje(APORTES_URL ? '' : 'El envio automatico todavia no esta configurado. Toca Copiar y mandalo por WhatsApp.', 'bad');
+    // En movil no enfocamos: el teclado taparia la hoja apenas abre.
+    if (!window.matchMedia('(max-width: 920px)').matches){
+      setTimeout(() => {
+        const primero = A.forms[aporteTipo].querySelector('input,select,textarea');
+        if (primero) primero.focus();
+      }, 240);
+    }
+  }
+  function aporteFaltante(){
+    if (!A.clave.value.trim()) return 'Escribe la clave del equipo.';
+    if (aporteTipo === 'cancion'){
+      if (!document.getElementById('acTitulo').value.trim()) return 'Falta el titulo de la cancion.';
+      if (!document.getElementById('acLetra').value.trim()) return 'Falta la letra de la cancion.';
+      return '';
+    }
+    if (!document.getElementById('asHallazgo').value.trim()) return 'Cuentanos que encontraste.';
+    return '';
+  }
+  function aportePayload(){
+    const datos = {tipo:aporteTipo};
+    camposDe(aporteTipo).forEach(el => {
+      if (!el.name) return;
+      datos[el.name] = el.type === 'checkbox' ? el.checked : el.value.trim();
+    });
+    datos.nombre = A.nombre.value.trim();
+    datos.clave = A.clave.value.trim();
+    datos.website = A.trap.value.trim();
+    return datos;
+  }
+  function aporteComoTexto(){
+    const lineas = [
+      aporteTipo === 'cancion' ? 'APORTE - CANCION NUEVA' : 'APORTE - SUGERENCIA',
+      'De: ' + (A.nombre.value.trim() || 'Anonimo'),
+      ''
+    ];
+    camposDe(aporteTipo).forEach(el => {
+      if (!el.name) return;
+      const valor = el.type === 'checkbox' ? (el.checked ? 'Si' : '') : el.value.trim();
+      if (!valor) return;
+      const lab = A.forms[aporteTipo].querySelector('label[for="' + el.id + '"]');
+      const etiqueta = (lab ? lab.textContent : el.name).replace('*','').trim();
+      lineas.push(etiqueta + ': ' + valor);
+    });
+    return lineas.join('\n');
+  }
+  function aporteExito(mensaje){
+    guardarPrefs({nombre:A.nombre.value.trim(), clave:A.clave.value.trim()});
+    limpiarFormulario(aporteTipo);
+    aportesMensaje(mensaje || 'Gracias. Tu aporte quedo registrado.', 'good');
+    toast('Aporte enviado');
+    A.panel.scrollTop = 0;
+  }
+  async function enviarAporte(){
+    if (enviandoAporte) return;
+    const problema = aporteFaltante();
+    if (problema){ aportesMensaje(problema, 'bad'); return; }
+    if (!APORTES_URL){
+      aportesMensaje('El envio automatico todavia no esta configurado. Toca Copiar y mandalo por WhatsApp.', 'bad');
+      return;
+    }
+    enviandoAporte = true;
+    A.send.disabled = true;
+    A.send.textContent = 'Enviando...';
+    aportesMensaje('');
+    const cuerpo = JSON.stringify(aportePayload());
+    try {
+      const r = await fetch(APORTES_URL, {
+        method:'POST',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:cuerpo,
+        redirect:'follow'
+      });
+      const data = await r.json();
+      if (data && data.ok) aporteExito();
+      else aportesMensaje((data && data.error) || 'No se pudo guardar el aporte.', 'bad');
+    } catch (err) {
+      // La peticion pudo salir aunque no podamos leer la respuesta. Reintento a
+      // ciegas y lo decimos claro en vez de prometer un exito que no vimos.
+      try {
+        await fetch(APORTES_URL, {
+          method:'POST',
+          mode:'no-cors',
+          headers:{'Content-Type':'text/plain;charset=utf-8'},
+          body:cuerpo
+        });
+        aporteExito('Enviado, pero no pudimos confirmarlo. Si no aparece, avisa al lider.');
+      } catch (err2) {
+        aportesMensaje('Sin conexion. Toca Copiar y mandalo por WhatsApp para no perderlo.', 'bad');
+      }
+    } finally {
+      enviandoAporte = false;
+      A.send.disabled = false;
+      A.send.textContent = 'Enviar aporte';
+    }
+  }
+
+  A.open.addEventListener('click', () => setAportesOpen(!A.panel.classList.contains('open')));
+  A.close.addEventListener('click', () => setAportesOpen(false));
+  A.scrim.addEventListener('click', () => setAportesOpen(false));
+  A.tabs.forEach(btn => btn.addEventListener('click', () => setAporteTipo(btn.dataset.aporteTab)));
+  A.panel.addEventListener('input', guardarBorrador);
+  A.send.addEventListener('click', enviarAporte);
+  A.copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(aporteComoTexto());
+      toast('Aporte copiado');
+    } catch {
+      toast('No se pudo copiar');
+    }
+  });
+  restaurarBorrador();
+
   const bottomNav = document.querySelector('.bottom-nav');
   let navTicking = false;
   function updateBottomNav(){
