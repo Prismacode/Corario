@@ -329,14 +329,26 @@ h1 em{font-style:italic;font-weight:500}
 .tempo-step:active{transform:scale(.96)}
 #tempo{width:100%;accent-color:var(--teal)}
 .now-key{
+  display:grid;
+  gap:4px;
   border:1px solid rgba(79,215,197,.36);
   border-radius:8px;
-  padding:9px 12px;
-  min-width:64px;
-  text-align:center;
+  padding:8px 10px;
+  min-width:104px;
   background:rgba(79,215,197,.1);
   font-weight:800;
   color:var(--teal);
+}
+.now-key span{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:.72rem;
+  line-height:1.1;
+}
+.now-key strong{
+  color:var(--paper);
+  font-size:.86rem;
 }
 .content-grid{
   display:grid;
@@ -794,7 +806,7 @@ h1 em{font-style:italic;font-weight:500}
   .card-tools{gap:5px}
   .mini-btn{width:42px;height:42px}
   .player-strip{grid-template-columns:auto 1fr}
-  .now-key{grid-column:1 / -1;justify-self:start}
+  .now-key{grid-column:1 / -1;justify-self:start;width:min(100%,190px)}
   .bottom-nav{grid-template-columns:repeat(4,1fr)}
 }
 @media (prefers-reduced-motion:reduce){
@@ -1404,11 +1416,10 @@ h1 em{font-style:italic;font-weight:500}
   function setCurrentSong(s){
     state.current = s;
     els.stageSong.textContent = s.titulo || 'Cancion sin titulo';
-    const key = s.tonoM || s.tonoH || '--';
     const bpm = parseBpm(s.bpm);
     const shownBpm = bpm || defaultBpmFor(s);
     setTempoValue(shownBpm);
-    els.nowKey.textContent = key;
+    els.nowKey.innerHTML = `<span>Mujer <strong>${escapeHtml(s.tonoM || '--')}</strong></span><span>Hombre <strong>${escapeHtml(s.tonoH || '--')}</strong></span>`;
     els.stageMeta.textContent = `${s.ritmo || 'Ritmo libre'} · Mujer ${s.tonoM || '--'} · Hombre ${s.tonoH || '--'} · ${s.idioma || 'Idioma no definido'}`;
     els.bpmNote.textContent = bpm ? `BPM definido: ${bpm}` : 'BPM pendiente';
     els.bpmNote.classList.toggle('pending', !bpm);
